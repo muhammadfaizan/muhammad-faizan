@@ -1,0 +1,366 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--bg: #1e1e1e;
+	--title: #2b2b2b;
+	--activity: #333333;
+	--sidebar: #252526;
+	--editor: #1e1e1e;
+	--editorTab: #2d2d2d;
+	--editorTabActive: #1e1e1e;
+	--panel: #181818;
+	--border: #3c3c3c;
+	--text: #cccccc;
+	--textMuted: #9da3ab;
+	--accent: #007acc;
+	--accentSoft: #094771;
+	--success: #4ec9b0;
+}
+
+html,
+body,
+#__next {
+	height: 100%;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui;
+}
+
+.vsc-shell {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+/* Top title bar */
+.vsc-titlebar {
+	height: 36px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 12px;
+	background: var(--title);
+	border-bottom: 1px solid var(--border);
+}
+
+.vsc-window-controls {
+	display: flex;
+	gap: 8px;
+}
+
+.vsc-window-controls .dot {
+	width: 11px;
+	height: 11px;
+	border-radius: 999px;
+	display: inline-block;
+}
+
+.vsc-window-controls .dot.red { background: #ff5f57; }
+.vsc-window-controls .dot.yellow { background: #febc2e; }
+.vsc-window-controls .dot.green { background: #28c840; }
+
+.vsc-title {
+	flex: 1;
+	text-align: center;
+	color: var(--text);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.vsc-command {
+	color: var(--textMuted);
+	font-size: 12px;
+	background: #3a3a3a;
+	border: 1px solid #4a4a4a;
+	border-radius: 6px;
+	padding: 2px 8px;
+}
+
+/* Workspace frame */
+.vsc-workspace {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+}
+
+.vsc-activity {
+	width: 48px;
+	background: var(--activity);
+	border-right: 1px solid var(--border);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 10px 0;
+	gap: 8px;
+}
+
+.vsc-activity button {
+	width: 34px;
+	height: 34px;
+	border: none;
+	background: transparent;
+	color: var(--textMuted);
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.vsc-activity button:hover,
+.vsc-activity button.active {
+	color: #ffffff;
+	background: rgba(255, 255, 255, 0.07);
+}
+
+.vsc-activity .spacer {
+	flex: 1;
+}
+
+.vsc-explorer {
+	width: 260px;
+	min-width: 220px;
+	background: var(--sidebar);
+	border-right: 1px solid var(--border);
+	padding: 10px;
+	overflow: auto;
+}
+
+.panel-header {
+	color: var(--textMuted);
+	font-size: 11px;
+	letter-spacing: 0.06em;
+	margin-bottom: 10px;
+}
+
+.folder-title {
+	font-size: 12px;
+	color: #ffffff;
+	margin-bottom: 8px;
+}
+
+.tree-item {
+	font-size: 12px;
+	color: var(--text);
+	padding: 6px 8px;
+	border-radius: 6px;
+}
+
+.tree-item:hover,
+.tree-item.active {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.vsc-editor-region {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	background: var(--editor);
+}
+
+.vsc-tabs {
+	height: 36px;
+	display: flex;
+	align-items: flex-end;
+	background: var(--editorTab);
+	border-bottom: 1px solid var(--border);
+}
+
+.vsc-tabs .tab {
+	height: 100%;
+	border: none;
+	background: var(--editorTab);
+	color: var(--textMuted);
+	font-size: 12px;
+	padding: 0 14px;
+	cursor: pointer;
+	border-right: 1px solid var(--border);
+}
+
+.vsc-tabs .tab.active {
+	background: var(--editorTabActive);
+	color: #ffffff;
+}
+
+.vsc-editor-scroll {
+	flex: 1;
+	overflow: auto;
+	padding: 20px;
+}
+
+.editor-doc {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+	font-size: 13px;
+	line-height: 1.55;
+	color: var(--text);
+	max-width: 860px;
+}
+
+.editor-doc h1,
+.editor-doc h2,
+.editor-doc h3 {
+	margin: 0 0 10px;
+	font-weight: 600;
+}
+
+.editor-doc h1 {
+	font-size: 26px;
+	margin-bottom: 14px;
+	color: #dcdcaa; /* VS Code-like yellow */
+}
+
+.editor-doc h2 {
+	margin-top: 22px;
+	font-size: 18px;
+	color: #569cd6; /* VS Code-like blue */
+}
+
+.editor-doc h3 {
+	color: #f44747; /* VS Code-like red */
+}
+
+.editor-doc p,
+.editor-doc li {
+	color: var(--text);
+}
+
+.editor-doc pre {
+	margin: 10px 0 0;
+	padding: 12px;
+	background: #111111;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	color: #dcdcdc;
+	overflow: auto;
+}
+
+.project-item {
+	margin-top: 14px;
+	padding: 10px 12px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: #1a1a1a;
+}
+
+.project-item p,
+.project-item li {
+	margin: 6px 0;
+}
+
+.token-yellow { color: #dcdcaa; }
+.token-blue { color: #4fc1ff; }
+.token-red { color: #f48771; }
+
+.vsc-assistant {
+	width: 310px;
+	min-width: 270px;
+	background: var(--sidebar);
+	border-left: 1px solid var(--border);
+	padding: 12px;
+	overflow: auto;
+}
+
+.assistant-card {
+	border: 1px solid var(--border);
+	background: #1f1f1f;
+	border-radius: 8px;
+	padding: 10px;
+	margin-bottom: 10px;
+}
+
+.assistant-card h3 {
+	font-size: 12px;
+	margin: 0 0 8px;
+	color: #ffffff;
+}
+
+.assistant-card p,
+.assistant-card li {
+	margin: 0;
+	font-size: 12px;
+	color: var(--text);
+}
+
+.assistant-card ul {
+	margin: 0;
+	padding-left: 18px;
+}
+
+.skill-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.skill-pills span {
+	background: var(--accentSoft);
+	border: 1px solid #1d5888;
+	color: #dbeeff;
+	border-radius: 999px;
+	padding: 3px 8px;
+	font-size: 11px;
+}
+
+.vsc-bottom {
+	height: 170px;
+	border-top: 1px solid var(--border);
+	background: var(--panel);
+	display: flex;
+	flex-direction: column;
+}
+
+.bottom-tabs {
+	height: 34px;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 0 12px;
+	border-bottom: 1px solid var(--border);
+	color: var(--textMuted);
+	font-size: 12px;
+}
+
+.bottom-tabs .active {
+	color: #ffffff;
+}
+
+.terminal-lines {
+	flex: 1;
+	overflow: auto;
+	padding: 10px 12px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+	font-size: 12px;
+	line-height: 1.6;
+	color: #d7d7d7;
+}
+
+.terminal-lines .prompt {
+	color: var(--success);
+}
+
+@media (max-width: 1200px) {
+	.vsc-assistant {
+		display: none;
+	}
+}
+
+@media (max-width: 900px) {
+	.vsc-explorer {
+		display: none;
+	}
+
+	.vsc-bottom {
+		height: 140px;
+	}
+}
+
