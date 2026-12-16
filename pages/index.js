@@ -20,8 +20,22 @@ const PROJECTS = [
   },
 ]
 
+const OFFERS = [
+  ['Projects', 'AI agents, MCP servers, LLM integrations, and custom web and cloud applications.', 'Discuss a project'],
+  ['Employment', 'Open to senior agentic AI and full-stack roles.', 'Discuss a role'],
+  ['AI training', 'Corporate training for teams on building with AI agents, MCP and LLMs. I also run Four Colours at Work, a three-hour team workshop.', 'Book training'],
+]
+
+const EXPERIENCE = [
+  ['May 2024 to now', 'Senior full-stack developer, self-employed', 'Voice-enabled agents, MCP servers and Gemini on Vertex AI. Agent configuration and skills that cut token usage by 25%.'],
+  ['2023 to 2024', 'Senior full-stack developer, Bliq', 'Cloud Functions, database design, gRPC services and an AI project for customer support.'],
+  ['2022 to 2023', 'Senior full-stack developer, ACTANO', 'Secure file transfer, real-time notifications, and a Microsoft Teams app with single sign-on.'],
+  ['2019 to 2022', 'Full-stack developer, TIMIFY', 'Node.js and GraphQL, plus HubSpot, Zapier, Zoom and GoTo Meeting integrations and a phone booking bot.'],
+  ['2018 to 2019', 'Lead frontend engineer, Daraz', 'AMP compliance, mobile app redirection and fixes under high live traffic.'],
+]
+
 const RECORD = [
-  ['1.5M', 'daily users on an app I helped build and scale.'],
+  ['1.5M', 'daily users on an app I created.'],
   ['80%', 'lower hosting and file costs after moving to a GDPR-compliant cloud file architecture.'],
   ['10+', 'years shipping software, from architecture through deployment and monitoring.'],
 ]
@@ -34,8 +48,8 @@ const STACK = [
 ]
 
 export default function Home() {
-  const title = 'Muhammad Faizan | Senior full-stack and AI engineer'
-  const description = 'Senior full-stack engineer building AI agents, MCP servers and integrations in TypeScript.'
+  const title = 'Muhammad Faizan | Senior agentic AI developer and trainer'
+  const description = 'Senior agentic AI developer. Available for projects, employment and AI training.'
   return (
     <>
       <Head>
@@ -54,6 +68,7 @@ export default function Home() {
       <header className="bar">
         <a className="name" href="#top">Muhammad Faizan</a>
         <nav>
+          <a href="#hire">Hire me</a>
           <a href="#work">Work</a>
           <a href="#stack">Stack</a>
           <a href="#contact">Contact</a>
@@ -65,8 +80,8 @@ export default function Home() {
           <div>
             <h1>I build AI agents and wire them into the systems you already run.</h1>
             <p>
-              Senior full-stack engineer with over ten years in TypeScript and Node.js,
-              now focused on agents, MCP servers and LLM integrations that hold up in production.
+              Senior agentic AI developer with a decade in software. I build agents and MCP servers,
+              train teams to use AI, and I am available for projects and employment.
             </p>
             <div className="actions">
               <a className="button primary" href={`mailto:${EMAIL}`}>Email me</a>
@@ -74,6 +89,19 @@ export default function Home() {
             </div>
           </div>
           <AgentCore />
+        </section>
+
+        <section id="hire">
+          <h2>How we can work together</h2>
+          <div className="offers">
+            {OFFERS.map(([name, text, action]) => (
+              <article key={name}>
+                <h3>{name}</h3>
+                <p>{text}</p>
+                <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(action)}`}>{action}</a>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section id="work">
@@ -118,6 +146,18 @@ export default function Home() {
           </dl>
         </section>
 
+        <section>
+          <h2>Experience</h2>
+          <dl className="stack">
+            {EXPERIENCE.map(([when, role, text]) => (
+              <div key={when}>
+                <dt>{when}</dt>
+                <dd><strong>{role}</strong><br />{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         <section id="stack">
           <h2>Stack</h2>
           <dl className="stack">
@@ -131,8 +171,8 @@ export default function Home() {
         </section>
 
         <section id="contact" className="contact">
-          <h2>Have an agent or integration to build?</h2>
-          <p>Tell me what it needs to connect to and what should happen when it works.</p>
+          <h2>Need a developer or an AI trainer?</h2>
+          <p>Tell me about the project, the role or the team you want trained.</p>
           <div className="actions">
             <a className="button primary" href={`mailto:${EMAIL}`}>Email me</a>
             <a className="button" href={LINKEDIN}>Connect on LinkedIn</a>
