@@ -25,9 +25,8 @@ npm run build
 Canonical, Open Graph and structured-data URLs come from `lib/site.js`, which resolves in
 this order:
 
-1. `NEXT_PUBLIC_SITE_URL` — set this in the Vercel dashboard once a custom domain is live.
-2. `VERCEL_PROJECT_PRODUCTION_URL` — set by Vercel automatically.
-3. `http://localhost:3000`.
+1. `NEXT_PUBLIC_SITE_URL` — set this in the Vercel dashboard when a custom domain goes live.
+2. `https://intro-muhammad-faizan.vercel.app` — the current production site.
 
 Structured data on the page: `Person`, `WebSite` and `FAQPage`. The FAQ entries are the
 agent's five questions, which are in the markup whether or not JavaScript runs.
