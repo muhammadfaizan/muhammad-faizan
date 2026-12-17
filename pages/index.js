@@ -2,6 +2,7 @@ import Head from 'next/head'
 import AgentConsole from '../components/AgentConsole'
 import ScanTerminal from '../components/ScanTerminal'
 import HeroSplit from '../components/HeroSplit'
+import VisitorCount from '../components/VisitorCount'
 import { SITE_URL, PERSON, QA } from '../lib/site'
 
 const TITLE = 'Muhammad Faizan — Agentic AI Developer | AI Agents & MCP Servers'
@@ -232,6 +233,7 @@ export default function Home({ site }) {
         <a className="mailto" href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
         <div className="footrow mono">
           <span>{PERSON.name} · Karachi, Pakistan</span>
+          <VisitorCount />
           <span>
             <a href={PERSON.github}>GitHub</a> · <a href={PERSON.linkedin}>LinkedIn</a>
           </span>
