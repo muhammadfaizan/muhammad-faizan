@@ -148,3 +148,6 @@ h2{font-size:clamp(26px,3.4vw,44px);line-height:1.02;letter-spacing:-.035em;font
   html{scroll-behavior:auto}
   .ticker>div,.scrollcue b{animation:none}
 }
+
+.visits{color:var(--paper-dim)}
+.visits b{font-weight:500;color:var(--paper);font-variant-numeric:tabular-nums}
