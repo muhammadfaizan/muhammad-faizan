@@ -1,9 +1,11 @@
 import Head from 'next/head'
+import Link from 'next/link'
+import Nav from '../components/Nav'
 import AgentConsole from '../components/AgentConsole'
 import ScanTerminal from '../components/ScanTerminal'
 import HeroSplit from '../components/HeroSplit'
 import VisitorCount from '../components/VisitorCount'
-import { SITE_URL, PERSON, QA } from '../lib/site'
+import { SITE_URL, PERSON, QA, BOOK } from '../lib/site'
 
 const TITLE = 'Muhammad Faizan — Agentic AI Developer | AI Agents & MCP Servers'
 const DESCRIPTION =
@@ -97,24 +99,7 @@ export default function Home({ site }) {
         />
       </Head>
 
-      <nav className="nav" aria-label="Main">
-        <div className="navrow mono">
-          <span className="mark dither" aria-hidden="true" />
-          <a href="#agent">Ask</a>
-          <a href="#work">The work</a>
-          <a href="#hire">Hire me<span className="dot" aria-hidden="true" /></a>
-          <a href={PERSON.github}>GitHub</a>
-        </div>
-        <div className="ticker mono" aria-hidden="true">
-          <div>
-            {[0, 1].map((n) => (
-              <span key={n} className="tickrow">
-                Open to projects · Employment · AI training for teams · Karachi, remote ·{' '}
-              </span>
-            ))}
-          </div>
-        </div>
-      </nav>
+      <Nav />
 
       <header className="hero">
         <HeroSplit />
@@ -183,6 +168,7 @@ export default function Home({ site }) {
               <p className="tags mono">Python · FastAPI · RAG · Docker · CI</p>
             </article>
           </div>
+          <p className="tags mono"><Link href="/work">All projects and experience →</Link></p>
         </section>
 
         <section className="dark" aria-labelledby="record-h">
@@ -197,6 +183,21 @@ export default function Home({ site }) {
           </dl>
         </section>
 
+        <section aria-labelledby="book-h">
+          <div className="shead">
+            <h2 id="book-h">I also wrote a book.</h2>
+            <span className="mono">{BOOK.series}</span>
+          </div>
+          <div className="repo">
+            <div>
+              <h3>{BOOK.title}</h3>
+              <p>{BOOK.subtitle}. Water in three days, shelter in hours, food in weeks, people in months: ordered by how fast each one kills you.</p>
+              <p className="tags mono">Printed book · Rs. 5,000 in Pakistan, $14.99 elsewhere · Order by WhatsApp or phone</p>
+              <Link className="btn" href="/book">About the book</Link>
+            </div>
+          </div>
+        </section>
+
         <section id="hire" aria-labelledby="hire-h">
           <div className="shead">
             <h2 id="hire-h">Three ways to put me to work.</h2>
@@ -207,6 +208,7 @@ export default function Home({ site }) {
               <p className="mono">Project</p>
               <h3>Build it with me</h3>
               <p>AI agents, MCP servers, LLM integrations, and the web and cloud applications around them.</p>
+              <p><Link href="/services/ai-agent-development">Agent and MCP development</Link></p>
               <a href={`mailto:${PERSON.email}?subject=Project`}>Start a project →</a>
             </article>
             <article className="card">
@@ -219,6 +221,7 @@ export default function Home({ site }) {
               <p className="mono">Training</p>
               <h3>Teach my team</h3>
               <p>Corporate training on building with agents, MCP and LLMs: what works, where it fails, and how to ship it. Plus Four Colours at Work, a three-hour team workshop.</p>
+              <p><Link href="/services/corporate-ai-training">What the training covers</Link></p>
               <a href={`mailto:${PERSON.email}?subject=Training`}>Book training →</a>
             </article>
           </div>
