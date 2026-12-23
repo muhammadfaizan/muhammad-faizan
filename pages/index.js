@@ -193,7 +193,7 @@ export default function Home({ site }) {
             <div>
               <h3>{BOOK.title}</h3>
               <p>{BOOK.subtitle}. Water in three days, shelter in hours, food in weeks, people in months: ordered by how fast each one kills you.</p>
-              <p className="tags mono">Paperback · Rs. 5,000 in Pakistan, $14.99 elsewhere · Order by WhatsApp or phone</p>
+              <p className="tags mono">Paperback · Written by me · Publishing soon on Amazon KDP</p>
               <Link className="btn" href="/book">About the book</Link>
             </div>
           </div>
