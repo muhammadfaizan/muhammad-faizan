@@ -4,8 +4,9 @@ import { PERSON } from '../lib/site'
 import Nav from './Nav'
 
 // Shared shell for the inner pages: own title, description, canonical and structured data.
-export default function Page({ site, path, title, description, crumb, heading, lede, schema, children }) {
+export default function Page({ site, path, title, description, crumb, heading, lede, schema, image, children }) {
   const url = `${site}${path}`
+  const ogImage = `${site}${image || '/og.png'}`
   const graph = [
     {
       '@context': 'https://schema.org',
@@ -31,8 +32,9 @@ export default function Page({ site, path, title, description, crumb, heading, l
         <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
         <meta property="og:site_name" content={PERSON.name} />
-        <meta property="og:image" content={`${site}/og.png`} />
+        <meta property="og:image" content={ogImage} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={ogImage} />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
       </Head>
