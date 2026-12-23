@@ -189,10 +189,11 @@ export default function Home({ site }) {
             <span className="mono">{BOOK.series}</span>
           </div>
           <div className="repo">
+            <img className="cover" src={BOOK.cover} width="1000" height="1304" alt={`Cover of ${BOOK.title}`} loading="lazy" />
             <div>
               <h3>{BOOK.title}</h3>
               <p>{BOOK.subtitle}. Water in three days, shelter in hours, food in weeks, people in months: ordered by how fast each one kills you.</p>
-              <p className="tags mono">Printed book · Rs. 5,000 in Pakistan, $14.99 elsewhere · Order by WhatsApp or phone</p>
+              <p className="tags mono">Paperback · Rs. 5,000 in Pakistan, $14.99 elsewhere · Order by WhatsApp or phone</p>
               <Link className="btn" href="/book">About the book</Link>
             </div>
           </div>
