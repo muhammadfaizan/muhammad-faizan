@@ -1,7 +1,7 @@
 # Muhammad Faizan — personal site
 
-Next.js site for [muhammadfaizan](https://github.com/muhammadfaizan). One page, no UI
-framework, no runtime dependencies beyond React and the two self-hosted typefaces.
+Next.js site for [muhammadfaizan](https://github.com/muhammadfaizan). Home, two service pages and a work page.
+No UI framework; Next, React, Vercel Analytics and two self-hosted typefaces.
 
 ```bash
 npm install
