@@ -163,10 +163,15 @@ h1.ptitle{color:var(--ink);mix-blend-mode:normal;font-size:clamp(36px,5.6vw,76px
 .navrow{white-space:nowrap}
 @media(max-width:520px){.navrow{gap:9px;letter-spacing:.06em}.navrow .mark{display:none}}
 @media(max-width:520px){.mailto{font-size:clamp(19px,6vw,28px)}}
-.bookgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.bookgrid{display:grid;grid-template-columns:minmax(0,300px) 1.5fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
 .bookcopy p{color:var(--body-ink);max-width:56ch;font-size:17px}
 .bookcopy p+p{margin-top:14px}
 .inside{max-width:70ch;padding-left:20px;color:#ddd9d1}
 .inside li+li{margin-top:12px}
 @media(max-width:900px){.bookgrid{grid-template-columns:1fr}}
 .price{font-size:28px;font-weight:500;letter-spacing:-.03em;color:var(--ink)!important}
+.cover{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.repo .cover{max-width:300px}
+@media(max-width:900px){.cover,.repo .cover{max-width:260px}}
+.card .contact{font-size:14px;color:var(--body-ink)}
+.card .contact a{display:inline;margin:0;padding:0;font-weight:500}
